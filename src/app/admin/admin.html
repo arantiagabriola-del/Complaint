@@ -8,29 +8,46 @@
     </div>
 
     <nav class="menu">
-      <a [class.active]="activeSection==='dashboard'" (click)="setSection('dashboard')">Dashboard</a>
-      <a [class.active]="activeSection==='complaints'" (click)="setSection('complaints')">Complaints</a>
-      <a [class.active]="activeSection==='users'" (click)="setSection('users')">Users</a>
-      <a [class.active]="activeSection==='reports'" (click)="setSection('reports')">Reports</a>
-      <a [class.active]="activeSection==='settings'" (click)="setSection('settings')">Settings</a>
+      <a [class.active]="activeSection==='dashboard'" (click)="setSection('dashboard')">
+        Dashboard
+      </a>
+
+      <a [class.active]="activeSection==='complaints'" (click)="setSection('complaints')">
+        Complaints
+      </a>
+
+      <a [class.active]="activeSection==='users'" (click)="setSection('users')">
+        Users
+      </a>
+
+      <a [class.active]="activeSection==='reports'" (click)="setSection('reports')">
+        Reports
+      </a>
+
+      <a [class.active]="activeSection==='settings'" (click)="setSection('settings')">
+        Settings
+      </a>
     </nav>
 
-    <button class="logout" (click)="logout()">Logout</button>
+    <button class="logout" (click)="logout()">
+      Logout
+    </button>
 
   </aside>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="main">
 
-    <!-- ===================== -->
-    <!-- DASHBOARD SECTION -->
-    <!-- ===================== -->
+    <!-- ===================================== -->
+    <!-- DASHBOARD -->
+    <!-- ===================================== -->
     <div *ngIf="activeSection === 'dashboard'">
 
       <div class="top">
         <h1>Admin Dashboard</h1>
+
         <div class="badge">
-          Pending: {{pendingComplaints}}
+          Pending: {{ pendingComplaints }}
         </div>
       </div>
 
@@ -38,31 +55,31 @@
 
         <div class="card">
           <p>Total Users</p>
-          <h2>{{totalUsers}}</h2>
+          <h2>{{ totalUsers }}</h2>
         </div>
 
         <div class="card">
           <p>Pending</p>
-          <h2>{{pendingComplaints}}</h2>
+          <h2>{{ pendingComplaints }}</h2>
         </div>
 
         <div class="card">
           <p>Resolved</p>
-          <h2>{{resolvedComplaints}}</h2>
+          <h2>{{ resolvedComplaints }}</h2>
         </div>
 
         <div class="card">
           <p>Total Complaints</p>
-          <h2>{{totalComplaints}}</h2>
+          <h2>{{ totalComplaints }}</h2>
         </div>
 
       </div>
 
     </div>
 
-    <!-- ===================== -->
-    <!-- COMPLAINTS SECTION -->
-    <!-- ===================== -->
+    <!-- ===================================== -->
+    <!-- COMPLAINTS -->
+    <!-- ===================================== -->
     <div *ngIf="activeSection === 'complaints'">
 
       <!-- FILTERS -->
@@ -70,24 +87,34 @@
 
         <input
           type="text"
-          placeholder="Search name, email or tracking..."
+          placeholder="Search complaint..."
           [(ngModel)]="searchTerm"
           (input)="applyFilters()"
         />
 
-        <select [(ngModel)]="categoryFilter" (change)="applyFilters()">
+        <select
+          [(ngModel)]="categoryFilter"
+          (change)="applyFilters()">
+
           <option value="All">All Categories</option>
           <option value="room">Room</option>
           <option value="service">Service</option>
           <option value="cleanliness">Cleanliness</option>
+          <option value="staff">Staff</option>
           <option value="other">Other</option>
+
         </select>
 
-        <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <select
+          [(ngModel)]="statusFilter"
+          (change)="applyFilters()">
+
           <option value="All">All Status</option>
           <option value="Pending">Pending</option>
           <option value="In Progress">In Progress</option>
           <option value="Resolved">Resolved</option>
+          <option value="Reopened">Reopened</option>
+
         </select>
 
       </div>
@@ -98,88 +125,206 @@
         <table>
 
           <thead>
-  <tr>
-    <th>Tracking</th>
-    <th>Name</th>
-    <th>Email</th>
-    <th>Category</th>
-    <th>Priority</th> <!-- NEW -->
-    <th>Assigned To</th> <!-- NEW -->
-    <th>Description</th>
-    <th>Status</th>
-    <th>Action</th>
-  </tr>
-</thead>
 
-<tbody>
+            <tr>
 
-  <tr *ngFor="let c of filteredComplaints">
+              <th>Tracking</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Assigned</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
 
-    <td><strong>{{c.trackingNumber}}</strong></td>
-    <td>{{c.fullName || c.name}}</td>
-    <td>{{c.email}}</td>
-    <td>{{c.category}}</td>
+            </tr>
 
-    <!-- 🔥 PRIORITY -->
-    <td>
-      <span class="priority-badge"
-        [ngClass]="{
-          high: c.priority === 'High',
-          medium: c.priority === 'Medium',
-          low: c.priority === 'Low'
-        }">
-        {{c.priority}}
-      </span>
-    </td>
+          </thead>
 
-    <!-- 🔥 ASSIGNED -->
-    <td>{{c.assignedTo || 'Unassigned'}}</td>
+          <tbody>
 
-    <td>{{c.description}}</td>
+            <tr *ngFor="let c of filteredComplaints">
 
-    <td>
-      <span class="status"
-        [ngClass]="{
-          pending: c.status === 'Pending',
-          approved: c.status === 'Resolved',
-          rejected: c.status === 'In Progress'
-        }">
-        {{c.status}}
-      </span>
-    </td>
+              <!-- TRACK -->
+              <td>
+                <strong>
+                  {{ c.trackingNumber }}
+                </strong>
+              </td>
 
-    <!-- ACTION -->
-    <td>
-  <div class="action-group">
+              <!-- NAME -->
+              <td>
+                {{ c.fullName || c.name }}
+              </td>
 
-    <label>Status</label>
-    <select [(ngModel)]="c.status" (change)="updateStatus(c.id, c.status)">
-      <option>Pending</option>
-      <option>In Progress</option>
-      <option>Resolved</option>
-    </select>
+              <!-- EMAIL -->
+              <td>
+                {{ c.email }}
+              </td>
 
-    <label>Priority</label>
-    <select [(ngModel)]="c.priority" (change)="updatePriority(c.id, c.priority!)">
-      <option>Low</option>
-      <option>Medium</option>
-      <option>High</option>
-    </select>
+              <!-- CATEGORY -->
+              <td>
+                {{ c.category }}
+              </td>
 
-    <label>Assign</label>
-    <select [(ngModel)]="c.assignedTo" (change)="assignComplaint(c.id, c.assignedTo!)">
-      <option value="">Unassigned</option>
-      <option>Maintenance</option>
-      <option>Housekeeping</option>
-      <option>Reception</option>
-    </select>
+              <!-- PRIORITY -->
+              <td>
 
-  </div>
-</td>
+                <span
+                  class="priority-badge"
+                  [ngClass]="{
+                    high: c.priority === 'High',
+                    medium: c.priority === 'Medium',
+                    low: c.priority === 'Low'
+                  }">
 
-  </tr>
+                  {{ c.priority }}
 
-</tbody>
+                </span>
+
+              </td>
+
+              <!-- ASSIGNED -->
+              <td>
+
+                {{ c.assignedTo || 'Unassigned' }}
+
+              </td>
+
+              <!-- DESCRIPTION -->
+              <td>
+
+                <div class="admin-description">
+
+                  <p>
+                    {{ c.description }}
+                  </p>
+
+                  <!-- USER PHOTO -->
+                  <img
+                    *ngIf="c.attachment"
+                    [src]="c.attachment"
+                    class="admin-proof"
+                    alt="Complaint Photo"
+                  />
+
+                  <!-- REOPEN PHOTO -->
+                  <img
+                    *ngIf="c.reopenAttachment"
+                    [src]="c.reopenAttachment"
+                    class="admin-proof"
+                    alt="Reopen Proof"
+                  />
+
+                </div>
+
+              </td>
+
+              <!-- STATUS -->
+              <td>
+
+                <span
+                  class="status"
+                  [ngClass]="{
+                    pending: c.status === 'Pending',
+                    approved: c.status === 'Resolved',
+                    rejected: c.status === 'In Progress',
+                    reopened: c.status === 'Reopened'
+                  }">
+
+                  {{ c.status }}
+
+                </span>
+
+              </td>
+
+              <!-- ACTIONS -->
+              <td>
+
+                <div class="action-group">
+
+                  <!-- STATUS -->
+                  <label>Status</label>
+
+                  <select
+                    [(ngModel)]="c.status">
+
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                    <option>Reopened</option>
+
+                  </select>
+
+                  <!-- PRIORITY -->
+                  <label>Priority</label>
+
+                  <select
+                    [(ngModel)]="c.priority">
+
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+
+                  </select>
+
+                  <!-- ASSIGN -->
+                  <label>Assign</label>
+
+                  <select
+                    [(ngModel)]="c.assignedTo">
+
+                    <option value="">Unassigned</option>
+                    <option>Maintenance</option>
+                    <option>Housekeeping</option>
+                    <option>Reception</option>
+                    <option>IT Department</option>
+
+                  </select>
+
+                  <!-- RESOLUTION -->
+                  <label>Resolution Message</label>
+
+                  <textarea
+                    [(ngModel)]="c.resolution"
+                    rows="3"
+                    placeholder="Explain how the complaint was resolved...">
+                  </textarea>
+
+                  <!-- RESOLUTION PHOTO -->
+                  <label>Resolution Photo</label>
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    (change)="onResolutionFileSelected($event, c)"
+                  />
+
+                  <!-- PREVIEW -->
+                  <img
+                    *ngIf="c.resolutionAttachment"
+                    [src]="c.resolutionAttachment"
+                    class="admin-proof"
+                    alt="Resolution Proof"
+                  />
+
+                  <!-- SAVE -->
+                  <button
+                    class="save-btn"
+                    (click)="saveComplaintUpdate(c)">
+
+                    Save Update
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
 
         </table>
 
@@ -187,217 +332,157 @@
 
     </div>
 
-    <!-- ===================== -->
-    <!-- USERS SECTION -->
-    <!-- ===================== -->
+    <!-- ===================================== -->
+    <!-- USERS -->
+    <!-- ===================================== -->
     <div *ngIf="activeSection === 'users'">
-  <app-user></app-user>
-</div>
-<!-- ===================== -->
-<!-- REPORTS -->
-<!-- ===================== -->
-<div *ngIf="activeSection === 'reports'">
 
-  <!-- TITLE -->
-  <div class="top">
-    <h1>Reports Overview</h1>
-  </div>
+      <app-user></app-user>
 
-  <!-- SUMMARY CARDS -->
-  <div class="stats">
-
-    <div class="card">
-      <p>Total Complaints</p>
-      <h2>{{ totalComplaints }}</h2>
     </div>
 
-    <div class="card">
-      <p>Pending</p>
-      <h2>{{ pendingComplaints }}</h2>
-    </div>
+    <!-- ===================================== -->
+    <!-- REPORTS -->
+    <!-- ===================================== -->
+    <div *ngIf="activeSection === 'reports'">
 
-    <div class="card">
-      <p>In Progress</p>
-      <h2>{{ inProgressCount }}</h2>
-    </div>
+      <div class="top">
+        <h1>Reports Overview</h1>
+      </div>
 
-    <div class="card">
-      <p>Resolved</p>
-      <h2>{{ resolvedComplaints }}</h2>
-    </div>
+      <div class="stats">
 
-  </div>
+        <div class="card">
+          <p>Total Complaints</p>
+          <h2>{{ totalComplaints }}</h2>
+        </div>
 
-  <!-- ===================== -->
-  <!-- 🥧 PIE CHART -->
-  <!-- ===================== -->
-  <div class="chart-box">
+        <div class="card">
+          <p>Pending</p>
+          <h2>{{ pendingComplaints }}</h2>
+        </div>
 
-    <h2>Status Distribution</h2>
+        <div class="card">
+          <p>In Progress</p>
+          <h2>{{ inProgressCount }}</h2>
+        </div>
 
-    <div class="pie-container">
-
-      <svg width="220" height="220" viewBox="0 0 36 36">
-
-        <ng-container *ngFor="let s of statusStats; let i = index">
-
-          <circle
-            r="15.9155"
-            cx="18"
-            cy="18"
-            fill="transparent"
-            [attr.stroke]="s.color"
-            stroke-width="3"
-            [attr.stroke-dasharray]="getPieValue(s.count)"
-            [attr.stroke-dashoffset]="getPieOffset(i)">
-          </circle>
-
-        </ng-container>
-
-      </svg>
-
-      <div class="legend">
-
-        <div *ngFor="let s of statusStats">
-          <span [style.background]="s.color"></span>
-          {{ s.status }} ({{ s.count }})
+        <div class="card">
+          <p>Resolved</p>
+          <h2>{{ resolvedComplaints }}</h2>
         </div>
 
       </div>
 
-    </div>
+      <!-- RECENT -->
+      <div class="table">
 
-  </div>
+        <h2>Recent Activity</h2>
 
-  <!-- ===================== -->
-  <!-- 📊 CATEGORY BAR CHART -->
-  <!-- ===================== -->
-  <div class="chart-box">
+        <table>
 
-    <h2>Category Breakdown</h2>
+          <tr *ngFor="let c of recentComplaints">
 
-    <div class="bar-chart">
+            <td>{{ c.trackingNumber }}</td>
+            <td>{{ c.fullName }}</td>
+            <td>{{ c.status }}</td>
+            <td>{{ c.date | date:'short' }}</td>
 
-      <div class="bar-item" *ngFor="let c of categoryStats">
+          </tr>
 
-        <div
-          class="bar"
-          [style.height]="getBarHeight(c.count)">
-        </div>
-
-        <small>{{ c.category }}</small>
-        <span>{{ c.count }}</span>
+        </table>
 
       </div>
 
-    </div>
-
-  </div>
-
-  <!-- ===================== -->
-  <!-- 📈 TREND CHART -->
-  <!-- ===================== -->
-  <div class="chart-box">
-
-    <h2>Complaint Trends</h2>
-
-    <div class="trend-chart">
-
-      <div class="trend-item" *ngFor="let t of trendStats">
-
-        <div
-          class="trend-bar"
-          [style.height]="getTrendHeight(t.count)">
-        </div>
-
-        <small>{{ t.date }}</small>
-        <span>{{ t.count }}</span>
-
-      </div>
+      <button (click)="exportComplaints()">
+        Export Report
+      </button>
 
     </div>
 
-  </div>
-
-  <!-- ===================== -->
-  <!-- RECENT ACTIVITY -->
-  <!-- ===================== -->
-  <div class="table">
-
-    <h2>Recent Activity</h2>
-
-    <table>
-
-      <tr *ngFor="let c of recentComplaints">
-        <td>{{ c.trackingNumber }}</td>
-        <td>{{ c.fullName }}</td>
-        <td>{{ c.status }}</td>
-        <td>{{ c.date | date:'short' }}</td>
-      </tr>
-
-    </table>
-
-  </div>
-
-  <!-- EXPORT -->
-  <button (click)="exportComplaints()">
-    Export Report
-  </button>
-
-</div>
-
-    <!-- ===================== -->
+    <!-- ===================================== -->
     <!-- SETTINGS -->
-    <!-- ===================== -->
-   <div *ngIf="activeSection === 'settings'">
+    <!-- ===================================== -->
+    <div *ngIf="activeSection === 'settings'">
 
-  <div class="top">
-    <h1>Settings</h1>
-  </div>
+      <div class="top">
+        <h1>Settings</h1>
+      </div>
 
-  <!-- PROFILE -->
-  <div class="table">
-    <h2>Profile</h2>
+      <!-- PROFILE -->
+      <div class="table">
 
-    <div class="form-group">
-      <label>Full Name</label>
-      <input [(ngModel)]="adminProfile.fullName" />
+        <h2>Profile</h2>
+
+        <div class="form-group">
+
+          <label>Full Name</label>
+
+          <input [(ngModel)]="adminProfile.fullName" />
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Email</label>
+
+          <input [(ngModel)]="adminProfile.email" />
+
+        </div>
+
+        <button (click)="saveProfile()">
+          Save Profile
+        </button>
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="table">
+
+        <h2>Change Password</h2>
+
+        <div class="form-group">
+
+          <label>New Password</label>
+
+          <input
+            type="password"
+            [(ngModel)]="newPassword"
+          />
+
+        </div>
+
+        <button (click)="changePassword()">
+          Update Password
+        </button>
+
+      </div>
+
+      <!-- SYSTEM -->
+      <div class="table">
+
+        <h2>System</h2>
+
+        <button
+          class="danger"
+          (click)="clearComplaints()">
+
+          Clear All Complaints
+
+        </button>
+
+        <button
+          class="danger"
+          (click)="resetUsers()">
+
+          Reset Users
+
+        </button>
+
+      </div>
+
     </div>
 
-    <div class="form-group">
-      <label>Email</label>
-      <input [(ngModel)]="adminProfile.email" />
-    </div>
-
-    <button (click)="saveProfile()">Save Profile</button>
-  </div>
-
-  <!-- PASSWORD -->
-  <div class="table">
-    <h2>Change Password</h2>
-
-    <div class="form-group">
-      <label>New Password</label>
-      <input type="password" [(ngModel)]="newPassword" />
-    </div>
-
-    <button (click)="changePassword()">Update Password</button>
-  </div>
-
-  <!-- SYSTEM -->
-  <div class="table">
-    <h2>System</h2>
-
-    <button class="danger" (click)="clearComplaints()">
-      Clear All Complaints
-    </button>
-
-    <button class="danger" (click)="resetUsers()">
-      Reset Users
-    </button>
-  </div>
-
-</div>
   </main>
 
 </div>

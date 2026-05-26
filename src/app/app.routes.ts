@@ -9,6 +9,7 @@ import { Complaint } from './complaint/complaint';
 import { Home } from './pages/home/home';
 import { Submit } from './pages/submit/submit';
 import { Track } from './pages/track/track';
+import { Reopen } from './pages/reopen/reopen';
 
 import { UserComponent } from './user/user';
 import { MyComplaints } from './my-complaints/my-complaints';
@@ -23,6 +24,9 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'submit', component: Submit },
   { path: 'track/:id', component: Track },
+
+  // ✅ REOPEN PAGE
+  { path: 'reopen/:id', component: Reopen },
 
   // 🔐 WITH SIDEBAR
   {

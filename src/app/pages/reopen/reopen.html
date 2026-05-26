@@ -1,0 +1,104 @@
+<div class="reopen-wrapper">
+
+  <!-- BACK -->
+  <div
+    class="back-btn"
+    (click)="goBack()">
+
+    ⬅ Back
+
+  </div>
+
+  <!-- CARD -->
+  <div class="reopen-card">
+
+    <h1>
+      Reopen Complaint
+    </h1>
+
+    <p class="subtitle">
+      VERIFY & RESUBMIT
+    </p>
+
+    <!-- ORIGINAL -->
+    <div
+      class="original-box"
+      *ngIf="complaint">
+
+      <h3>
+        Original Complaint
+      </h3>
+
+      <p>
+        <strong>ID:</strong>
+        {{ complaint.trackingNumber }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        {{ complaint.status }}
+      </p>
+
+      <p>
+        <strong>Category:</strong>
+        {{ complaint.category }}
+      </p>
+
+    </div>
+
+    <!-- FORM -->
+    <form
+      [formGroup]="reopenForm"
+      (ngSubmit)="submitReopen()">
+
+      <!-- MOBILE -->
+      <div class="input-group">
+
+        <input
+          type="text"
+          formControlName="mobile"
+          placeholder="Verify Mobile Number">
+
+      </div>
+
+      <!-- REASON -->
+      <div class="input-group">
+
+        <textarea
+          formControlName="reason"
+          placeholder="Why are you dissatisfied?"
+          rows="5">
+        </textarea>
+
+      </div>
+
+      <!-- FILE -->
+      <div class="input-group">
+
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)">
+
+      </div>
+
+      <!-- PREVIEW -->
+      <img
+        *ngIf="selectedFile"
+        [src]="selectedFile"
+        class="preview-image">
+
+      <!-- BUTTON -->
+      <button
+        type="submit"
+        class="submit-btn">
+
+        Submit Reopen Request
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

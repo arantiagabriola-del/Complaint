@@ -1,61 +1,274 @@
 <div class="track-wrapper">
 
-  <!-- 🔙 BACK BUTTON -->
-<div class="back-btn" (click)="goBack()">
-  ⬅ Back
-</div>
+  <!-- BACK BUTTON -->
+  <div class="back-btn" (click)="goBack()">
+    ⬅ Back
+  </div>
 
-
+  <!-- TRACK CARD -->
   <div class="track-card">
 
     <h1>Track Complaint</h1>
-    <p class="subtitle">REAL-TIME STATUS</p>
+
+    <p class="subtitle">
+      REAL-TIME STATUS MONITORING
+    </p>
 
     <!-- NOT FOUND -->
-    <div *ngIf="notFound" class="error-box">
-      ❌ No complaint found for this tracking number
+    <div
+      *ngIf="notFound"
+      class="error-box">
+
+      ❌ No complaint found
+      for this tracking number
+
     </div>
 
-    <!-- FOUND -->
-    <div *ngIf="complaint" class="track-content">
+    <!-- COMPLAINT FOUND -->
+    <div
+      *ngIf="complaint"
+      class="track-content">
 
       <!-- TRACK ID -->
       <div class="track-id">
+
         {{ complaint.trackingNumber }}
+
       </div>
 
       <!-- STATUS -->
-      <div 
+      <div
         class="status-badge"
-        [ngClass]="{
-          'pending': complaint.status === 'Pending',
-          'progress': complaint.status === 'In Progress',
-          'resolved': complaint.status === 'Resolved'
-        }"
-      >
+        [ngClass]="getStatusClass(complaint.status)">
+
         {{ complaint.status }}
+
       </div>
 
       <!-- DETAILS -->
       <div class="details">
 
+        <!-- NAME -->
         <div class="detail">
-          <p><strong>Name:</strong> {{ complaint.fullName || complaint.name || 'Guest' }}</p>
+
+          <span>Name</span>
+
+          <strong>
+
+            {{
+              complaint.anonymous
+              ? 'Anonymous User'
+              : complaint.fullName
+            }}
+
+          </strong>
+
         </div>
 
+        <!-- EMAIL -->
         <div class="detail">
+
           <span>Email</span>
-          <strong>{{ complaint.email || 'Guest User' }}</strong>
+
+          <strong>
+
+            {{ complaint.email }}
+
+          </strong>
+
         </div>
 
+        <!-- MOBILE -->
         <div class="detail">
+
+          <span>Mobile</span>
+
+          <strong>
+
+            {{ complaint.mobile || 'N/A' }}
+
+          </strong>
+
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="detail">
+
           <span>Category</span>
-          <strong>{{ complaint.category }}</strong>
+
+          <strong>
+
+            {{ complaint.category }}
+
+          </strong>
+
         </div>
 
+        <!-- PRIORITY -->
         <div class="detail">
+
+          <span>Priority</span>
+
+          <strong class="priority">
+
+            {{ complaint.priority }}
+
+          </strong>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="detail">
+
           <span>Description</span>
-          <p>{{ complaint.description }}</p>
+
+          <p>
+
+            {{ complaint.description }}
+
+          </p>
+
+        </div>
+
+        <!-- DATE -->
+        <!-- DATE -->
+<div class="detail">
+
+  <span>Date Submitted</span>
+
+  <strong>
+
+    {{
+      complaint.createdAt
+      ? (complaint.createdAt | date:'medium')
+      : 'No submission date'
+    }}
+
+  </strong>
+
+</div>
+
+        <!-- IMAGE -->
+        <!-- ORIGINAL IMAGE -->
+<div
+  class="detail"
+  *ngIf="complaint.attachment">
+
+  <span>Original Attached Proof</span>
+
+  <img
+    [src]="complaint.attachment"
+    alt="Complaint Proof"
+    class="proof-image">
+
+</div>
+
+<!-- REOPEN IMAGE -->
+<div
+  class="detail"
+  *ngIf="complaint.reopenAttachment">
+
+  <span>Reopen Evidence</span>
+
+  <img
+    [src]="complaint.reopenAttachment"
+    alt="Reopen Proof"
+    class="proof-image">
+
+</div>
+
+        <!-- RESOLUTION -->
+        <div
+          class="resolution-box"
+          *ngIf="complaint.resolution">
+
+          <h3>
+            Resolution
+          </h3>
+
+          <p>
+
+            {{ complaint.resolution }}
+
+          </p>
+
+        </div>
+
+        <!-- REOPEN BUTTON -->
+        <div
+          *ngIf="complaint.status === 'Resolved'"
+          class="reopen-section">
+
+          <button
+            class="track-btn reopen-btn"
+            (click)="goToReopen()">
+
+            Reopen Complaint
+
+          </button>
+
+        </div>
+
+        <!-- REOPEN HISTORY -->
+        <div
+          *ngIf="complaint.reopenHistory?.length"
+          class="history-box">
+
+          <h3>
+
+            Reopen History
+
+          </h3>
+
+          <div
+            *ngFor="let item of complaint.reopenHistory"
+            class="history-item">
+
+            <p>
+
+              <strong>
+                Previous Status:
+              </strong>
+
+              {{ item.previousStatus }}
+
+            </p>
+
+            <p>
+
+              <strong>
+                Previous Resolution:
+              </strong>
+
+              {{ item.previousResolution }}
+
+            </p>
+
+            <p>
+
+              <strong>
+                Dissatisfaction Reason:
+              </strong>
+
+              {{ item.dissatisfactionReason }}
+
+            </p>
+
+            <p>
+
+              <strong>
+                Reopened At:
+              </strong>
+
+              {{
+                item.reopenedAt
+                | date:'medium'
+              }}
+
+            </p>
+
+          </div>
+
         </div>
 
       </div>
